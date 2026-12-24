@@ -1,0 +1,30 @@
+{
+  "@@locale": "ar",
+  "appTitle": "سوبرا للموارد البشرية",
+  "navDashboard": "لوحة القيادة",
+  "navEmployees": "الموظفون",
+  "navOrgStructure": "الهيكل التنظيمي",
+  "navAttendance": "الحضور والانصراف",
+  "navLeave": "الإجازات والغياب",
+  "navPayroll": "الرواتب والأجور",
+  "navRecruitment": "التوظيف والتهيئة",
+  "navPerformance": "الأداء والوثائق",
+  "navSettings": "الصلاحيات والإعدادات",
+  "commandPalettePlaceholder": "ابحث عن أمر (>)، موظف (@)، قسم (#)، تنبيه (!)...",
+  "shortcutsCheatSheet": "اختصارات لوحة المفاتيح",
+  "headcount": "إجمالي الموظفين",
+  "activeContracts": "العقود النشطة",
+  "attendanceRate": "نسبة الحضور",
+  "pendingApprovals": "الموافقات المعلقة",
+  "monthlyPayrollBurn": "الرواتب الشهرية",
+  "exportCsv": "تصدير CSV",
+  "switchLanguage": "English",
+  "toggleTheme": "تبديل المظهر",
+  "lockSession": "قفل الجلسة",
+  "employeesCount": "{count, plural, =0{لا يوجد موظفون} =1{موظف واحد} =2{موظفان} few{{count} موظفين} many{{count} موظفاً} other{{count} موظف}}",
+  "@employeesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

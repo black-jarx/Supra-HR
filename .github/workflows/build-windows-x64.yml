@@ -1,0 +1,121 @@
+name: Build Windows x64 Supra HR Desktop
+
+on:
+  push:
+    branches: [ main, develop ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Flutter channel'
+        required: false
+        default: 'stable'
+        type: string
+      release_tag:
+        description: 'Optional tag name for manual release'
+        required: false
+        type: string
+
+concurrency:
+  group: windows-x64-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.27.1'
+  APP_NAME: 'supra_hr_desktop'
+
+jobs:
+  verify-and-build-windows-x64:
+    name: Analyze, Test & Build (Windows x64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ inputs.channel || 'stable' }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+          cache-key: 'flutter-:os:-:channel:-:version:-:arch:-:hash:'
+
+      - name: Verify Flutter Windows desktop configuration
+        run: |
+          flutter config --enable-windows-desktop
+          flutter doctor -v
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run static analysis
+        run: flutter analyze --fatal-infos
+
+      - name: Run unit and widget tests
+        run: flutter test --coverage --reporter expanded
+
+      - name: Build Windows x64 release
+        run: flutter build windows --release --no-pub
+
+      - name: Verify build output & package portable ZIP
+        run: |
+          $releaseDir = "build\windows\x64\runner\Release"
+          if (-not (Test-Path $releaseDir)) {
+            throw "Release directory not found: $releaseDir"
+          }
+          $exe = Get-ChildItem -Path $releaseDir -Filter "*.exe" | Select-Object -First 1
+          if (-not $exe) {
+            throw "No compiled Windows executable found in $releaseDir"
+          }
+          Write-Host "Built executable: $($exe.FullName)"
+
+          $rawTag = "${{ inputs.release_tag }}"
+          if ([string]::IsNullOrWhiteSpace($rawTag) -and "${{ github.ref_type }}" -eq "tag") {
+            $rawTag = "${{ github.ref_name }}"
+          }
+          if ([string]::IsNullOrWhiteSpace($rawTag)) {
+            $rawTag = "sha-${{ github.sha }}".Substring(0, 11)
+          }
+
+          New-Item -ItemType Directory -Force -Path "dist" | Out-Null
+          $zipName = "$env:APP_NAME-windows-x64-$rawTag.zip"
+          $zipPath = Join-Path "dist" $zipName
+          Compress-Archive -Path "$releaseDir\*" -DestinationPath $zipPath -Force
+
+          $hash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zipName" | Out-File -FilePath "dist\SHA256SUMS.txt" -Encoding ascii
+          Get-Content "dist\SHA256SUMS.txt"
+
+      - name: Upload Windows x64 build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-release
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Publish GitHub Release on tag or manual tag input
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ inputs.release_tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = "${{ github.ref_name }}"
+          }
+          gh release create $tag dist/*.zip dist/SHA256SUMS.txt --generate-notes --latest

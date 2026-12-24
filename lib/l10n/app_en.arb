@@ -1,0 +1,30 @@
+{
+  "@@locale": "en",
+  "appTitle": "Supra HR",
+  "navDashboard": "Dashboard",
+  "navEmployees": "Employees",
+  "navOrgStructure": "Organization",
+  "navAttendance": "Attendance",
+  "navLeave": "Leave & Absence",
+  "navPayroll": "Payroll",
+  "navRecruitment": "Recruitment",
+  "navPerformance": "Performance",
+  "navSettings": "RBAC & Settings",
+  "commandPalettePlaceholder": "Search commands (>), employees (@), departments (#), alerts (!)...",
+  "shortcutsCheatSheet": "Keyboard Shortcuts",
+  "headcount": "Headcount",
+  "activeContracts": "Active Contracts",
+  "attendanceRate": "Attendance Rate",
+  "pendingApprovals": "Pending Approvals",
+  "monthlyPayrollBurn": "Monthly Payroll Burn",
+  "exportCsv": "Export CSV",
+  "switchLanguage": "العربية",
+  "toggleTheme": "Toggle Theme",
+  "lockSession": "Lock Session",
+  "employeesCount": "{count, plural, =0{No employees} =1{1 employee} other{{count} employees}}",
+  "@employeesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}
