@@ -59,15 +59,18 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
                 children: [
                   Text(
                     '${isAr ? 'الإجمالي' : 'Gross'}: \$${gross.toStringAsFixed(0)}',
-                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                    style:
+                        AppTheme.tabular(const TextStyle(fontSize: 18)),
                   ),
                   Text(
                     '${isAr ? 'الصافي' : 'Net'}: \$${net.toStringAsFixed(0)}',
-                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                    style:
+                        AppTheme.tabular(const TextStyle(fontSize: 18)),
                   ),
                   Text(
                     '${isAr ? 'الانحراف' : 'Variance'}: +1.8%',
-                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                    style:
+                        AppTheme.tabular(const TextStyle(fontSize: 18)),
                   ),
                 ],
               ),

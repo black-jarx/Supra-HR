@@ -69,9 +69,14 @@ class AppTheme {
     );
   }
 
-  static double rowHeight(UiDensity density) => switch (density) {
-        UiDensity.compact => 38,
-        UiDensity.comfortable => 48,
-        UiDensity.spacious => 60,
-      };
+  static double rowHeight(UiDensity density) {
+    switch (density) {
+      case UiDensity.compact:
+        return 38;
+      case UiDensity.comfortable:
+        return 48;
+      case UiDensity.spacious:
+        return 60;
+    }
+  }
 }

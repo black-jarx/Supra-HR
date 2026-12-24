@@ -12,7 +12,9 @@ class PerformanceScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            isAr ? 'الأداء والأهداف والوثائق' : 'Performance, OKRs & Policy Library',
+            isAr
+                ? 'الأداء والأهداف والوثائق'
+                : 'Performance, OKRs & Policy Library',
             style: Theme.of(context)
                 .textTheme
                 .headlineSmall
