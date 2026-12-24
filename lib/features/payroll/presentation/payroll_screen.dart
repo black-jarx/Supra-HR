@@ -25,7 +25,10 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
     final canManage = RbacPolicy.hasPermission(role, HrPermission.managePayroll);
     final canLock = RbacPolicy.hasPermission(role, HrPermission.lockPayroll);
 
-    final gross = employees.fold<double>(0, (s, e) => s + e.baseSalary + e.allowances);
+    final gross = employees.fold<double>(
+      0,
+      (s, e) => s + e.baseSalary + e.allowances,
+    );
     final net = employees.fold<double>(0, (s, e) => s + e.netSalary);
 
     return Padding(
@@ -35,8 +38,12 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
           Row(
             children: [
               Text(
-                isAr ? 'الرواتب والأجور — ٢٠٢٦-١٢' : 'Payroll & Compensation — 2026-12',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                isAr
+                    ? 'الرواتب والأجور — ٢٠٢٦-١٢'
+                    : 'Payroll & Compensation — 2026-12',
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               Chip(label: Text(_stage)),
@@ -49,9 +56,18 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Text('${isAr ? 'الإجمالي' : 'Gross'}: \$${gross.toStringAsFixed(0)}', style: AppTheme.tabular(const TextStyle(fontSize: 18))),
-                  Text('${isAr ? 'الصافي' : 'Net'}: \$${net.toStringAsFixed(0)}', style: AppTheme.tabular(const TextStyle(fontSize: 18))),
-                  Text('${isAr ? 'الانحراف' : 'Variance'}: +1.8%', style: AppTheme.tabular(const TextStyle(fontSize: 18))),
+                  Text(
+                    '${isAr ? 'الإجمالي' : 'Gross'}: \$${gross.toStringAsFixed(0)}',
+                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                  ),
+                  Text(
+                    '${isAr ? 'الصافي' : 'Net'}: \$${net.toStringAsFixed(0)}',
+                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                  ),
+                  Text(
+                    '${isAr ? 'الانحراف' : 'Variance'}: +1.8%',
+                    style: AppTheme.tabular(const TextStyle(fontSize: 18)),
+                  ),
                 ],
               ),
             ),

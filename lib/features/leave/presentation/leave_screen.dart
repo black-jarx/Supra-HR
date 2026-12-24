@@ -13,13 +13,19 @@ class LeaveScreen extends StatelessWidget {
         children: [
           Text(
             isAr ? 'إدارة الإجازات والغياب' : 'Leave & Absence Management',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Card(
             child: ListTile(
               leading: const Icon(Icons.event_available),
-              title: Text(isAr ? 'نادية الخالد — إجازة سنوية' : 'Nadia Al-Khaled — Annual Leave'),
+              title: Text(
+                isAr
+                    ? 'نادية الخالد — إجازة سنوية'
+                    : 'Nadia Al-Khaled — Annual Leave',
+              ),
               subtitle: const Text('2026-12-20 to 2026-12-30 (10 days)'),
               trailing: const Chip(label: Text('Approved')),
             ),

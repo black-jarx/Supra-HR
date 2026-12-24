@@ -51,7 +51,9 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.initialPrefix);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _focusNode.requestFocus());
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _focusNode.requestFocus(),
+    );
   }
 
   @override
@@ -98,8 +100,9 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
         hotkey: 'Ctrl+L',
         onExecute: () {
           final current = ref.read(localeProvider);
-          ref.read(localeProvider.notifier).state =
-              current.languageCode == 'en' ? const Locale('ar') : const Locale('en');
+          ref.read(localeProvider.notifier).state = current.languageCode == 'en'
+              ? const Locale('ar')
+              : const Locale('en');
         },
       ),
       PaletteEntry(
@@ -112,8 +115,9 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
         icon: Icons.dark_mode,
         onExecute: () {
           final current = ref.read(themeModeProvider);
-          ref.read(themeModeProvider.notifier).state =
-              current == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+          ref.read(themeModeProvider.notifier).state = current == ThemeMode.dark
+              ? ThemeMode.light
+              : ThemeMode.dark;
         },
       ),
       for (final emp in ref.read(seededEmployeesProvider))
@@ -125,7 +129,8 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
           subtitleEn: '${emp.titleEn} · ${emp.departmentEn}',
           subtitleAr: '${emp.titleAr} · ${emp.departmentAr}',
           icon: Icons.badge,
-          onExecute: () => router.go('/employees?q=${Uri.encodeComponent(emp.code)}'),
+          onExecute: () =>
+              router.go('/employees?q=${Uri.encodeComponent(emp.code)}'),
         ),
       for (final dept in ref.read(seededDepartmentsProvider))
         PaletteEntry(
@@ -133,8 +138,10 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
           scope: '#',
           titleEn: dept.nameEn,
           titleAr: dept.nameAr,
-          subtitleEn: 'Cost Center ${dept.costCenter} · ${dept.filledSeats}/${dept.headcountBudget}',
-          subtitleAr: 'مركز تكلفة ${dept.costCenter} · ${dept.filledSeats}/${dept.headcountBudget}',
+          subtitleEn:
+              'Cost Center ${dept.costCenter} · ${dept.filledSeats}/${dept.headcountBudget}',
+          subtitleAr:
+              'مركز تكلفة ${dept.costCenter} · ${dept.filledSeats}/${dept.headcountBudget}',
           icon: Icons.apartment,
           onExecute: () => router.go('/org-structure'),
         ),
@@ -171,34 +178,44 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final role = ref.watch(currentRoleProvider);
     final rawQuery = _controller.text.trim();
-    final scope = rawQuery.isNotEmpty && const {'>', '@', '#', '!'}.contains(rawQuery[0])
+    final scope =
+        rawQuery.isNotEmpty && const {'>', '@', '#', '!'}.contains(rawQuery[0])
         ? rawQuery[0]
         : null;
     final needle = scope != null ? rawQuery.substring(1).trim() : rawQuery;
 
     final all = _entries(context, role);
-    final filtered = all
-        .where((e) => scope == null || e.scope == scope)
-        .map((e) {
-          final label = isAr ? '${e.titleAr} ${e.subtitleAr}' : '${e.titleEn} ${e.subtitleEn}';
-          final score = ArabicSearchNormalizer.fuzzyScore(needle, label);
-          return (entry: e, score: score);
-        })
-        .where((item) => needle.isEmpty || item.score > 0)
-        .toList()
-      ..sort((a, b) => b.score.compareTo(a.score));
+    final filtered =
+        all
+            .where((e) => scope == null || e.scope == scope)
+            .map((e) {
+              final label = isAr
+                  ? '${e.titleAr} ${e.subtitleAr}'
+                  : '${e.titleEn} ${e.subtitleEn}';
+              final score = ArabicSearchNormalizer.fuzzyScore(needle, label);
+              return (entry: e, score: score);
+            })
+            .where((item) => needle.isEmpty || item.score > 0)
+            .toList()
+          ..sort((a, b) => b.score.compareTo(a.score));
 
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).pop(),
+        const SingleActivator(LogicalKeyboardKey.escape): () =>
+            Navigator.of(context).pop(),
         const SingleActivator(LogicalKeyboardKey.arrowDown): () {
           if (filtered.isNotEmpty) {
-            setState(() => _selectedIndex = (_selectedIndex + 1) % filtered.length);
+            setState(
+              () => _selectedIndex = (_selectedIndex + 1) % filtered.length,
+            );
           }
         },
         const SingleActivator(LogicalKeyboardKey.arrowUp): () {
           if (filtered.isNotEmpty) {
-            setState(() => _selectedIndex = (_selectedIndex - 1 + filtered.length) % filtered.length);
+            setState(
+              () => _selectedIndex =
+                  (_selectedIndex - 1 + filtered.length) % filtered.length,
+            );
           }
         },
       },
@@ -216,7 +233,9 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
                   onChanged: (_) => setState(() => _selectedIndex = 0),
                   onSubmitted: (_) {
                     if (filtered.isNotEmpty) {
-                      final chosen = filtered[_selectedIndex.clamp(0, filtered.length - 1)].entry;
+                      final chosen =
+                          filtered[_selectedIndex.clamp(0, filtered.length - 1)]
+                              .entry;
                       Navigator.of(context).pop();
                       chosen.onExecute();
                     }
@@ -243,7 +262,12 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
                       title: Text(isAr ? item.titleAr : item.titleEn),
                       subtitle: Text(isAr ? item.subtitleAr : item.subtitleEn),
                       trailing: item.hotkey != null
-                          ? Chip(label: Text(item.hotkey!, style: const TextStyle(fontSize: 11)))
+                          ? Chip(
+                              label: Text(
+                                item.hotkey!,
+                                style: const TextStyle(fontSize: 11),
+                              ),
+                            )
                           : Text(item.scope),
                       onTap: () {
                         Navigator.of(context).pop();

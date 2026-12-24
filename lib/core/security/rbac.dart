@@ -87,10 +87,7 @@ class RbacPolicy {
       HrPermission.approveLeave,
       HrPermission.managePerformance,
     },
-    HrRole.employee: {
-      HrPermission.viewDashboard,
-      HrPermission.viewEmployees,
-    },
+    HrRole.employee: {HrPermission.viewDashboard, HrPermission.viewEmployees},
     HrRole.auditor: {
       HrPermission.viewDashboard,
       HrPermission.viewEmployees,
@@ -105,7 +102,8 @@ class RbacPolicy {
   }
 
   static String maskNationalId(String value, HrRole role) {
-    if (hasPermission(role, HrPermission.viewSensitiveIds) || value.length < 4) {
+    if (hasPermission(role, HrPermission.viewSensitiveIds) ||
+        value.length < 4) {
       return value;
     }
     return '••••••${value.substring(value.length - 4)}';

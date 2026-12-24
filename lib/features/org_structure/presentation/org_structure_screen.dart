@@ -17,21 +17,27 @@ class OrgStructureScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            isAr ? 'الهيكل التنظيمي والحقول المخصصة' : 'Organization Structure & Custom Fields',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            isAr
+                ? 'الهيكل التنظيمي والحقول المخصصة'
+                : 'Organization Structure & Custom Fields',
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Expanded(
             child: Card(
               child: ListView.separated(
                 itemCount: departments.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (context, i) {
                   final d = departments[i];
                   return ListTile(
                     leading: const Icon(Icons.account_tree),
                     title: Text(isAr ? d.nameAr : d.nameEn),
-                    subtitle: Text('${isAr ? 'مركز التكلفة' : 'Cost Center'}: ${d.costCenter}'),
+                    subtitle: Text(
+                      '${isAr ? 'مركز التكلفة' : 'Cost Center'}: ${d.costCenter}',
+                    ),
                     trailing: Text('${d.filledSeats} / ${d.headcountBudget}'),
                   );
                 },

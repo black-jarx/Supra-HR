@@ -13,14 +13,18 @@ class RecruitmentScreen extends StatelessWidget {
         children: [
           Text(
             isAr ? 'التوظيف والتهيئة (ATS Lite)' : 'Recruitment & Onboarding (ATS Lite)',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           const Card(
             child: ListTile(
               leading: Icon(Icons.work),
               title: Text('Senior Flutter Desktop Engineer'),
-              subtitle: Text('Pipeline: Applied (12) · Interview (4) · Offer (1)'),
+              subtitle: Text(
+                'Pipeline: Applied (12) · Interview (4) · Offer (1)',
+              ),
               trailing: Chip(label: Text('Open')),
             ),
           ),

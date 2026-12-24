@@ -43,11 +43,15 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
     final filtered = employees.where((e) {
       if (_statusFilter != 'All' && e.status != _statusFilter) return false;
       if (query.isEmpty) return true;
-      final hay = '${e.code} ${e.nameEn} ${e.nameAr} ${e.email} ${e.departmentEn} ${e.departmentAr}';
+      final hay =
+          '${e.code} ${e.nameEn} ${e.nameAr} ${e.email} ${e.departmentEn} ${e.departmentAr}';
       return ArabicSearchNormalizer.fuzzyScore(query, hay) > 0;
     }).toList();
 
-    final canViewComp = RbacPolicy.hasPermission(role, HrPermission.viewCompensation);
+    final canViewComp = RbacPolicy.hasPermission(
+      role,
+      HrPermission.viewCompensation,
+    );
 
     return Row(
       children: [
@@ -62,7 +66,8 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                   children: [
                     Text(
                       isAr ? 'دليل الموظفين' : 'Employee Directory',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const Spacer(),
                     DropdownButton<String>(
@@ -70,10 +75,17 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                       items: const [
                         DropdownMenuItem(value: 'All', child: Text('All')),
                         DropdownMenuItem(value: 'Active', child: Text('Active')),
-                        DropdownMenuItem(value: 'Probation', child: Text('Probation')),
-                        DropdownMenuItem(value: 'On Leave', child: Text('On Leave')),
+                        DropdownMenuItem(
+                          value: 'Probation',
+                          child: Text('Probation'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'On Leave',
+                          child: Text('On Leave'),
+                        ),
                       ],
-                      onChanged: (v) => setState(() => _statusFilter = v ?? 'All'),
+                      onChanged: (v) =>
+                          setState(() => _statusFilter = v ?? 'All'),
                     ),
                     const SizedBox(width: 12),
                     SizedBox(
@@ -83,7 +95,9 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                         onChanged: (_) => setState(() {}),
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.search),
-                          hintText: isAr ? 'بحث بالاسم أو الرمز...' : 'Search name or code...',
+                          hintText: isAr
+                              ? 'بحث بالاسم أو الرمز...'
+                              : 'Search name or code...',
                           isDense: true,
                           border: const OutlineInputBorder(),
                         ),
@@ -96,14 +110,16 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                   child: Card(
                     child: ListView.separated(
                       itemCount: filtered.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      separatorBuilder: (_, _) => const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final emp = filtered[index];
                         return SizedBox(
                           height: AppTheme.rowHeight(density) + 12,
                           child: ListTile(
                             selected: _selected?.id == emp.id,
-                            leading: CircleAvatar(child: Text(emp.code.split('-').last)),
+                            leading: CircleAvatar(
+                              child: Text(emp.code.split('-').last),
+                            ),
                             title: Text(isAr ? emp.nameAr : emp.nameEn),
                             subtitle: Text(
                               '${emp.code} · ${isAr ? emp.titleAr : emp.titleEn} · ${isAr ? emp.departmentAr : emp.departmentEn}',
@@ -114,7 +130,11 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                                 if (canViewComp)
                                   Text(
                                     '\$${emp.netSalary.toStringAsFixed(0)}',
-                                    style: AppTheme.tabular(const TextStyle(fontWeight: FontWeight.w600)),
+                                    style: AppTheme.tabular(
+                                      const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ),
                                 const SizedBox(width: 12),
                                 Chip(label: Text(emp.status)),
@@ -164,11 +184,17 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${isAr ? 'الهوية' : 'National ID'}: ${RbacPolicy.maskNationalId(_selected!.nationalIdMasked, role)}'),
+                              Text(
+                                '${isAr ? 'الهوية' : 'National ID'}: ${RbacPolicy.maskNationalId(_selected!.nationalIdMasked, role)}',
+                              ),
                               const SizedBox(height: 8),
-                              Text('${isAr ? 'القسم' : 'Department'}: ${isAr ? _selected!.departmentAr : _selected!.departmentEn}'),
+                              Text(
+                                '${isAr ? 'القسم' : 'Department'}: ${isAr ? _selected!.departmentAr : _selected!.departmentEn}',
+                              ),
                               const SizedBox(height: 8),
-                              Text('${isAr ? 'الحالة' : 'Status'}: ${_selected!.status}'),
+                              Text(
+                                '${isAr ? 'الحالة' : 'Status'}: ${_selected!.status}',
+                              ),
                             ],
                           ),
                         ),
@@ -177,7 +203,9 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                           child: Text(
                             canViewComp
                                 ? 'Base: \$${_selected!.baseSalary} | Allowances: \$${_selected!.allowances} | Net: \$${_selected!.netSalary}'
-                                : (isAr ? 'غير مصرح بعرض الرواتب' : 'Compensation restricted by RBAC'),
+                                : (isAr
+                                      ? 'غير مصرح بعرض الرواتب'
+                                      : 'Compensation restricted by RBAC'),
                           ),
                         ),
                         Padding(
@@ -185,13 +213,19 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: _selected!.customFields.entries
-                                .map((entry) => Text('${entry.key}: ${entry.value}'))
+                                .map(
+                                  (entry) => Text('${entry.key}: ${entry.value}'),
+                                )
                                 .toList(),
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.all(16),
-                          child: Text(isAr ? 'سجل التدقيق غير قابل للتعديل' : 'Immutable audit trail active.'),
+                          child: Text(
+                            isAr
+                                ? 'سجل التدقيق غير قابل للتعديل'
+                                : 'Immutable audit trail active.',
+                          ),
                         ),
                       ],
                     ),

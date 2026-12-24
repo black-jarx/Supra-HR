@@ -13,7 +13,9 @@ class PerformanceScreen extends StatelessWidget {
         children: [
           Text(
             isAr ? 'الأداء والأهداف والوثائق' : 'Performance, OKRs & Policy Library',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           const Card(

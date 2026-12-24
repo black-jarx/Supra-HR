@@ -13,7 +13,10 @@ class DashboardScreen extends ConsumerWidget {
     final employees = ref.watch(seededEmployeesProvider);
     final departments = ref.watch(seededDepartmentsProvider);
 
-    final totalPayroll = employees.fold<double>(0, (sum, e) => sum + e.netSalary);
+    final totalPayroll = employees.fold<double>(
+      0,
+      (sum, e) => sum + e.netSalary,
+    );
 
     return Padding(
       padding: const EdgeInsets.all(20),
@@ -21,7 +24,9 @@ class DashboardScreen extends ConsumerWidget {
         children: [
           Text(
             isAr ? 'لوحة القيادة التنفيذية' : 'Executive & HR Dashboard',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Wrap(
@@ -63,7 +68,9 @@ class DashboardScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isAr ? 'توزيع الموظفين حسب الأقسام' : 'Headcount by Department',
+                    isAr
+                        ? 'توزيع الموظفين حسب الأقسام'
+                        : 'Headcount by Department',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
@@ -74,12 +81,16 @@ class DashboardScreen extends ConsumerWidget {
                         Text(isAr ? d.nameAr : d.nameEn),
                         Text(
                           '${d.filledSeats} / ${d.headcountBudget}',
-                          style: AppTheme.tabular(const TextStyle(fontWeight: FontWeight.w600)),
+                          style: AppTheme.tabular(
+                            const TextStyle(fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 4),
-                    LinearProgressIndicator(value: d.filledSeats / d.headcountBudget),
+                    LinearProgressIndicator(
+                      value: d.filledSeats / d.headcountBudget,
+                    ),
                     const SizedBox(height: 12),
                   ],
                 ],
@@ -97,7 +108,11 @@ class _KpiCard extends StatelessWidget {
   final String value;
   final IconData icon;
 
-  const _KpiCard({required this.title, required this.value, required this.icon});
+  const _KpiCard({
+    required this.title,
+    required this.value,
+    required this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +135,9 @@ class _KpiCard extends StatelessWidget {
               Text(
                 value,
                 style: AppTheme.tabular(
-                  Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+                  Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

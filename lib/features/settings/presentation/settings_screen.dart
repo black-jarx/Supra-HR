@@ -18,15 +18,24 @@ class SettingsScreen extends ConsumerWidget {
       child: ListView(
         children: [
           Text(
-            isAr ? 'الصلاحيات وسجل التدقيق والإعدادات' : 'RBAC Matrix, Audit Logs & Settings',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            isAr
+                ? 'الصلاحيات وسجل التدقيق والإعدادات'
+                : 'RBAC Matrix, Audit Logs & Settings',
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Card(
             child: SwitchListTile(
-              title: Text(isAr ? 'عرض التقويم الهجري بجانب الميلادي' : 'Display Hijri Calendar Alongside Gregorian'),
+              title: Text(
+                isAr
+                    ? 'عرض التقويم الهجري بجانب الميلادي'
+                    : 'Display Hijri Calendar Alongside Gregorian',
+              ),
               value: hijri,
-              onChanged: (v) => ref.read(hijriCalendarProvider.notifier).state = v,
+              onChanged: (v) =>
+                  ref.read(hijriCalendarProvider.notifier).state = v,
             ),
           ),
           const SizedBox(height: 16),
@@ -44,9 +53,27 @@ class SettingsScreen extends ConsumerWidget {
                       selected: r == role,
                       cells: [
                         DataCell(Text(isAr ? r.labelAr : r.labelEn)),
-                        DataCell(Icon(RbacPolicy.hasPermission(r, HrPermission.managePayroll) ? Icons.check : Icons.close)),
-                        DataCell(Icon(RbacPolicy.hasPermission(r, HrPermission.lockPayroll) ? Icons.check : Icons.close)),
-                        DataCell(Icon(RbacPolicy.hasPermission(r, HrPermission.viewAuditLogs) ? Icons.check : Icons.close)),
+                        DataCell(
+                          Icon(
+                            RbacPolicy.hasPermission(r, HrPermission.managePayroll)
+                                ? Icons.check
+                                : Icons.close,
+                          ),
+                        ),
+                        DataCell(
+                          Icon(
+                            RbacPolicy.hasPermission(r, HrPermission.lockPayroll)
+                                ? Icons.check
+                                : Icons.close,
+                          ),
+                        ),
+                        DataCell(
+                          Icon(
+                            RbacPolicy.hasPermission(r, HrPermission.viewAuditLogs)
+                                ? Icons.check
+                                : Icons.close,
+                          ),
+                        ),
                       ],
                     ),
                   )
