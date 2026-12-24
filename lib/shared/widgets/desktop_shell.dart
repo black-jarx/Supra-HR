@@ -162,9 +162,8 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
         const SingleActivator(LogicalKeyboardKey.slash, control: true):
             _showShortcutsModal,
         const SingleActivator(LogicalKeyboardKey.keyL, control: true): () {
-          ref.read(localeProvider.notifier).state = isAr
-              ? const Locale('en')
-              : const Locale('ar');
+          ref.read(localeProvider.notifier).state =
+              isAr ? const Locale('en') : const Locale('ar');
         },
       },
       child: Focus(
@@ -194,9 +193,10 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                     const SizedBox(width: 8),
                     Text(
                       isAr ? 'سوبرا للموارد البشرية' : 'Supra HR',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
@@ -209,9 +209,9 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant,
                             ),
                           ),
                           child: Row(
@@ -269,8 +269,8 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                       onPressed: () =>
                           ref.read(themeModeProvider.notifier).state =
                               themeMode == ThemeMode.dark
-                              ? ThemeMode.light
-                              : ThemeMode.dark,
+                                  ? ThemeMode.light
+                                  : ThemeMode.dark,
                     ),
                     IconButton(
                       tooltip: isAr ? 'كثافة العرض' : 'Density',
@@ -312,13 +312,9 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                                 Text(isAr ? 'الجلسة مقفلة' : 'Session Locked'),
                                 const SizedBox(height: 16),
                                 FilledButton(
-                                  onPressed: () =>
-                                      ref
-                                              .read(
-                                                sessionLockedProvider.notifier,
-                                              )
-                                              .state =
-                                          false,
+                                  onPressed: () => ref
+                                      .read(sessionLockedProvider.notifier)
+                                      .state = false,
                                   child: Text(isAr ? 'إلغاء القفل' : 'Unlock'),
                                 ),
                               ],

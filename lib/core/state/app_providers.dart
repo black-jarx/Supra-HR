@@ -36,10 +36,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       baseSalary: 4200,
       allowances: 650,
       deductions: 210,
-      customFields: {
-        'clearance_level': 'L3',
-        'work_permit_expiry': '2027-08-15',
-      },
+      customFields: {'clearance_level': 'L3', 'work_permit_expiry': '2027-08-15'},
     ),
     Employee(
       id: 'emp-2',
@@ -58,10 +55,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       baseSalary: 3400,
       allowances: 400,
       deductions: 170,
-      customFields: {
-        'clearance_level': 'L2',
-        'work_permit_expiry': '2028-01-10',
-      },
+      customFields: {'clearance_level': 'L2', 'work_permit_expiry': '2028-01-10'},
     ),
     Employee(
       id: 'emp-3',
@@ -80,10 +74,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       baseSalary: 3800,
       allowances: 500,
       deductions: 190,
-      customFields: {
-        'clearance_level': 'L3',
-        'work_permit_expiry': '2027-05-22',
-      },
+      customFields: {'clearance_level': 'L3', 'work_permit_expiry': '2027-05-22'},
     ),
     Employee(
       id: 'emp-4',
@@ -102,10 +93,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       baseSalary: 3900,
       allowances: 450,
       deductions: 195,
-      customFields: {
-        'clearance_level': 'L2',
-        'work_permit_expiry': '2027-11-01',
-      },
+      customFields: {'clearance_level': 'L2', 'work_permit_expiry': '2027-11-01'},
     ),
   ];
 });

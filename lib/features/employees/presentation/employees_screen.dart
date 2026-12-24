@@ -66,7 +66,9 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                   children: [
                     Text(
                       isAr ? 'دليل الموظفين' : 'Employee Directory',
-                      style: Theme.of(context).textTheme.headlineSmall
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
                           ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const Spacer(),
@@ -110,7 +112,7 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                   child: Card(
                     child: ListView.separated(
                       itemCount: filtered.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1),
+                      separatorBuilder: (_, __) => const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final emp = filtered[index];
                         return SizedBox(
@@ -204,8 +206,8 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                             canViewComp
                                 ? 'Base: \$${_selected!.baseSalary} | Allowances: \$${_selected!.allowances} | Net: \$${_selected!.netSalary}'
                                 : (isAr
-                                      ? 'غير مصرح بعرض الرواتب'
-                                      : 'Compensation restricted by RBAC'),
+                                    ? 'غير مصرح بعرض الرواتب'
+                                    : 'Compensation restricted by RBAC'),
                           ),
                         ),
                         Padding(
@@ -213,9 +215,7 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: _selected!.customFields.entries
-                                .map(
-                                  (entry) => Text('${entry.key}: ${entry.value}'),
-                                )
+                                .map((entry) => Text('${entry.key}: ${entry.value}'))
                                 .toList(),
                           ),
                         ),

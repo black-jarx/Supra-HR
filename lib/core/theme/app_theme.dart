@@ -70,8 +70,8 @@ class AppTheme {
   }
 
   static double rowHeight(UiDensity density) => switch (density) {
-    UiDensity.compact => 38,
-    UiDensity.comfortable => 48,
-    UiDensity.spacious => 60,
-  };
+        UiDensity.compact => 38,
+        UiDensity.comfortable => 48,
+        UiDensity.spacious => 60,
+      };
 }

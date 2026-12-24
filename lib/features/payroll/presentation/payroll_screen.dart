@@ -41,9 +41,10 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
                 isAr
                     ? 'الرواتب والأجور — ٢٠٢٦-١٢'
                     : 'Payroll & Compensation — 2026-12',
-                style: Theme.of(
-                  context,
-                ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               Chip(label: Text(_stage)),

@@ -21,9 +21,10 @@ class SettingsScreen extends ConsumerWidget {
             isAr
                 ? 'الصلاحيات وسجل التدقيق والإعدادات'
                 : 'RBAC Matrix, Audit Logs & Settings',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Card(

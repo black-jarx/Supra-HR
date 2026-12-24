@@ -24,9 +24,10 @@ class DashboardScreen extends ConsumerWidget {
         children: [
           Text(
             isAr ? 'لوحة القيادة التنفيذية' : 'Executive & HR Dashboard',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Wrap(
@@ -135,9 +136,10 @@ class _KpiCard extends StatelessWidget {
               Text(
                 value,
                 style: AppTheme.tabular(
-                  Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  Theme.of(context)
+                      .textTheme
+                      .headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
             ],

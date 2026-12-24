@@ -180,24 +180,23 @@ class _CommandPaletteDialogState extends ConsumerState<CommandPaletteDialog> {
     final rawQuery = _controller.text.trim();
     final scope =
         rawQuery.isNotEmpty && const {'>', '@', '#', '!'}.contains(rawQuery[0])
-        ? rawQuery[0]
-        : null;
+            ? rawQuery[0]
+            : null;
     final needle = scope != null ? rawQuery.substring(1).trim() : rawQuery;
 
     final all = _entries(context, role);
-    final filtered =
-        all
-            .where((e) => scope == null || e.scope == scope)
-            .map((e) {
-              final label = isAr
-                  ? '${e.titleAr} ${e.subtitleAr}'
-                  : '${e.titleEn} ${e.subtitleEn}';
-              final score = ArabicSearchNormalizer.fuzzyScore(needle, label);
-              return (entry: e, score: score);
-            })
-            .where((item) => needle.isEmpty || item.score > 0)
-            .toList()
-          ..sort((a, b) => b.score.compareTo(a.score));
+    final filtered = all
+        .where((e) => scope == null || e.scope == scope)
+        .map((e) {
+          final label = isAr
+              ? '${e.titleAr} ${e.subtitleAr}'
+              : '${e.titleEn} ${e.subtitleEn}';
+          final score = ArabicSearchNormalizer.fuzzyScore(needle, label);
+          return (entry: e, score: score);
+        })
+        .where((item) => needle.isEmpty || item.score > 0)
+        .toList()
+      ..sort((a, b) => b.score.compareTo(a.score));
 
     return CallbackShortcuts(
       bindings: {
