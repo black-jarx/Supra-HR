@@ -23,10 +23,7 @@ class AppTheme {
       colorScheme: scheme,
       textTheme: textTheme,
       scaffoldBackgroundColor: const Color(0xFFF6F8FA),
-      dividerTheme: DividerThemeData(
-        color: scheme.outlineVariant.withValues(alpha: 0.6),
-        thickness: 1,
-      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: 0.6), thickness: 1),
       cardTheme: CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -49,10 +46,7 @@ class AppTheme {
       colorScheme: scheme,
       textTheme: textTheme,
       scaffoldBackgroundColor: const Color(0xFF0E1318),
-      dividerTheme: DividerThemeData(
-        color: scheme.outlineVariant.withValues(alpha: 0.35),
-        thickness: 1,
-      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: 0.35), thickness: 1),
       cardTheme: CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -64,9 +58,7 @@ class AppTheme {
   }
 
   static TextStyle tabular(TextStyle? base) {
-    return (base ?? const TextStyle()).copyWith(
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
+    return (base ?? const TextStyle()).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
   }
 
   static double rowHeight(UiDensity density) {
