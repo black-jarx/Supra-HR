@@ -38,7 +38,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       deductions: 210,
       customFields: {
         'clearance_level': 'L3',
-        'work_permit_expiry': '2027-08-15'
+        'work_permit_expiry': '2027-08-15',
       },
     ),
     Employee(
@@ -60,7 +60,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       deductions: 170,
       customFields: {
         'clearance_level': 'L2',
-        'work_permit_expiry': '2028-01-10'
+        'work_permit_expiry': '2028-01-10',
       },
     ),
     Employee(
@@ -82,7 +82,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       deductions: 190,
       customFields: {
         'clearance_level': 'L3',
-        'work_permit_expiry': '2027-05-22'
+        'work_permit_expiry': '2027-05-22',
       },
     ),
     Employee(
@@ -104,7 +104,7 @@ final seededEmployeesProvider = Provider<List<Employee>>((ref) {
       deductions: 195,
       customFields: {
         'clearance_level': 'L2',
-        'work_permit_expiry': '2027-11-01'
+        'work_permit_expiry': '2027-11-01',
       },
     ),
   ];

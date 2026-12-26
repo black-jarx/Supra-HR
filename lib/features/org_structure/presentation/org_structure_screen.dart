@@ -20,16 +20,17 @@ class OrgStructureScreen extends ConsumerWidget {
             isAr
                 ? 'الهيكل التنظيمي والحقول المخصصة'
                 : 'Organization Structure & Custom Fields',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Expanded(
             child: Card(
               child: ListView.separated(
                 itemCount: departments.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
+                separatorBuilder: (_, __) => const Divider(height: 1),
                 itemBuilder: (context, i) {
                   final d = departments[i];
                   return ListTile(

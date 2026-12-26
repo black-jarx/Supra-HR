@@ -78,9 +78,13 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                         DropdownMenuItem(value: 'All', child: Text('All')),
                         DropdownMenuItem(value: 'Active', child: Text('Active')),
                         DropdownMenuItem(
-                            value: 'Probation', child: Text('Probation')),
+                          value: 'Probation',
+                          child: Text('Probation'),
+                        ),
                         DropdownMenuItem(
-                            value: 'On Leave', child: Text('On Leave')),
+                          value: 'On Leave',
+                          child: Text('On Leave'),
+                        ),
                       ],
                       onChanged: (v) =>
                           setState(() => _statusFilter = v ?? 'All'),
@@ -128,8 +132,11 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                                 if (canViewComp)
                                   Text(
                                     '\$${emp.netSalary.toStringAsFixed(0)}',
-                                    style: AppTheme.tabular(const TextStyle(
-                                        fontWeight: FontWeight.w600)),
+                                    style: AppTheme.tabular(
+                                      const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ),
                                 const SizedBox(width: 12),
                                 Chip(label: Text(emp.status)),
@@ -208,8 +215,9 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: _selected!.customFields.entries
-                                .map((entry) =>
-                                    Text('${entry.key}: ${entry.value}'))
+                                .map(
+                                  (entry) => Text('${entry.key}: ${entry.value}'),
+                                )
                                 .toList(),
                           ),
                         ),
