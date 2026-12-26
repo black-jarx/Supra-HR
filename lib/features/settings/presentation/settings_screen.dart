@@ -66,14 +66,20 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                         DataCell(
                           Icon(
-                            RbacPolicy.hasPermission(r, HrPermission.lockPayroll)
+                            RbacPolicy.hasPermission(
+                              r,
+                              HrPermission.lockPayroll,
+                            )
                                 ? Icons.check
                                 : Icons.close,
                           ),
                         ),
                         DataCell(
                           Icon(
-                            RbacPolicy.hasPermission(r, HrPermission.viewAuditLogs)
+                            RbacPolicy.hasPermission(
+                              r,
+                              HrPermission.viewAuditLogs,
+                            )
                                 ? Icons.check
                                 : Icons.close,
                           ),

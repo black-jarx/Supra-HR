@@ -76,7 +76,10 @@ class _EmployeesScreenState extends ConsumerState<EmployeesScreen> {
                       value: _statusFilter,
                       items: const [
                         DropdownMenuItem(value: 'All', child: Text('All')),
-                        DropdownMenuItem(value: 'Active', child: Text('Active')),
+                        DropdownMenuItem(
+                          value: 'Active',
+                          child: Text('Active'),
+                        ),
                         DropdownMenuItem(
                           value: 'Probation',
                           child: Text('Probation'),
