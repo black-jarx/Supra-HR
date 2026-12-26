@@ -29,7 +29,11 @@ env:
 jobs:
   verify-and-build-windows-x64:
     name: Analyze, Test & Build (Windows x64)
-    runs-on: windows-latest
+    # Pinned: windows-latest now ships Visual Studio 2026, which Flutter 3.29.3
+    # does not recognize (it falls back to the VS 2019 CMake generator).
+    runs-on: windows-2022
+    permissions:
+      contents: write # required by `gh release create`
     defaults:
       run:
         shell: pwsh
